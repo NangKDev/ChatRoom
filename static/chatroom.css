@@ -1,0 +1,108 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #fdf4f8;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.chatbox {
+  position: relative;
+  width: min(94vw, 760px);
+  aspect-ratio: 1 / 1; /* matches portrait shell; change to 1 / 1 if your PNG is square */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chatbox-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+.chat-shell {
+  position: relative;
+  width: 60%;
+  height: 63%;
+  background: rgba(255, 250, 253, 0.95);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #fff5fa;
+  border-bottom: 2px solid #e9c5d8;
+  font-size: 0.75rem;
+}
+
+.chat-name {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+#senderInput {
+  width: 78px;
+  padding: 3px 5px;
+  font-family: inherit;
+  font-size: 0.72rem;
+}
+
+.themes-btn,
+.composer button {
+  padding: 3px 7px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #fff5fa;
+  border-top: 2px solid #e9c5d8;
+}
+
+#messageInput {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 7px;
+  font-family: inherit;
+  font-size: 0.75rem;
+}

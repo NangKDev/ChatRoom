@@ -1,0 +1,245 @@
+/*Css Design for our Chatroom*/
+
+:root,
+[data-theme="deco-pink"] {
+    --bg: #fdf6f8;
+    --dot: #f3d5e0;
+    --card: #fffdfd;
+    --ink: #4a3b47;
+    --muted: #9b8293;
+    --accent: #e88fb4;
+    --accent-soft: #fce7f0;
+    --mine-bg: #fce4ee;
+    --mine-border: #e58cb2;
+    --theirs-bg: #fff9fb;
+    --theirs-border: #d8c3cf;
+}
+
+[data-theme="seafoam-pond"] {
+    --bg: #eef7f4;
+    --dot: #cce6de;
+    --card: #fbfffd;
+    --ink: #2f4844;
+    --muted: #6f918b;
+    --accent: #6aa897;
+    --accent-soft: #dff2ec;
+    --mine-bg: #d9f0e8;
+    --mine-border: #6aa897;
+    --theirs-bg: #ffffff;
+    --theirs-border: #c5ded7;
+}
+
+[data-theme="warm-cream"] {
+    --bg: #faf6ef;
+    --dot: #e8dfd1;
+    --card: #fffdf9;
+    --ink: #463c33;
+    --muted: #8f8070;
+    --accent: #c9966b;
+    --accent-soft: #f6eadc;
+    --mine-bg: #f6e7d7;
+    --mine-border: #c9966b;
+    --theirs-bg: #ffffff;
+    --theirs-border: #e2d6c5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: ui-rounded, "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1.3px, transparent 1.3px);
+    background-size: 18px 18px;
+    color: var(--ink);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Example sticker placement (uncomment HTML img tags when ready) 
+.sticker {
+    position: fixed;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.9;
+}
+.sticker-top-left { top: 18px; left: 22px; width: 68px; }
+.sticker-bottom-right { bottom: 20px; right: 24px; width: 76px; } */
+
+.chat-shell {
+    width: 100%;
+    max-width: 740px;
+    height: 100%;
+    background: var(--card);
+    border: 2px dashed var(--mine-border);
+    border-radius: 26px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 1;
+}
+
+.chat-header {
+    padding: 14px 18px;
+    background: var(--accent-soft);
+    border-bottom: 2px dashed var(--mine-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.header-controls input {
+    width: 115px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--mine-border);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.themes-btn {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--mine-border);
+    background: var(--card);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.themes-btn:hover {
+    background: var(--mine-bg);
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bubble-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 76%;
+}
+
+.bubble-row.mine {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.bubble-row.theirs {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.meta {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+    padding: 0 6px;
+}
+
+.bubble {
+    padding: 10px 15px;
+    border-radius: 18px;
+    font-size: 0.94rem;
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.bubble-row.mine .bubble {
+    background: var(--mine-bg);
+    border: 1.5px dashed var(--mine-border);
+    border-bottom-right-radius: 6px;
+}
+
+.bubble-row.theirs .bubble {
+    background: var(--theirs-bg);
+    border: 1.5px dashed var(--theirs-border);
+    border-bottom-left-radius: 6px;
+}
+
+.composer {
+    padding: 12px 14px;
+    background: var(--accent-soft);
+    border-top: 2px dashed var(--mine-border);
+    display: flex;
+    gap: 10px;
+}
+
+.composer input {
+    flex: 1;
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--mine-border);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 0.94rem;
+    outline: none;
+}
+
+.composer button {
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--mine-border);
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+dialog {
+    margin: auto;
+    padding: 20px;
+    border-radius: 22px;
+    border: 2px dashed var(--mine-border);
+    background: var(--card);
+    color: var(--ink);
+    min-width: 260px;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.theme-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+

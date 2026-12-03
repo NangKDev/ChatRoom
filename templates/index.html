@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customized Chat Room</title>
+    <link href="chatroom.css" rel="stylesheet" type="text/css">
+    
+<body>
+  <div class="chat-shell"> <!--whole chat box area in the middle-->
+
+    <header class="chat-header"> <!--Top part including Chat name, Name box and Themes box-->
+      <div class="chat-name">
+        <span>✦ Cozy Chat ( •̀ ω •́ )✧</span>
+      </div>
+      <div class="header-controls">
+        <label for="senderInput">Name:</label>
+        <input id="senderInput" type="text" value="Shwe Thamee" maxlength="15" />
+        <button type="button" id="ThemesBtn" class="themes-btn">Themes</button>
+      </div>
+    </header>
+
+    <main id="messages" class="messages">
+      {% for msg in history %}
+        <div class="bubble-row theirs" data-sender="{{ msg.sender }}">
+          <div class="meta">{{ msg.sender }} · {{ msg.time }}</div>
+          <div class="bubble">{{ msg.text }}</div>
+        </div>
+      {% endfor %}
+    </main>
+
+    <form id="chatForm" class="composer">
+      <input
+        id="messageInput"
+        type="text"
+        placeholder="Say something cute... ✧"
+        autocomplete="off"
+        required
+      />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <dialog id="themeDialog">
+    <h3>Pick a Vibe ✿</h3>
+    <div class="theme-list">
+      <button type="button" class="btn-cute" data-theme-choice="deco-pink">˚ʚ♡ɞ˚ Deco Pink</button>
+      <button type="button" class="btn-cute" data-theme-choice="seafoam-pond">🫧 Seafoam Pond</button>
+      <button type="button" class="btn-cute" data-theme-choice="warm-cream">🍮 Warm Cream</button>
+    </div>
+    <button type="button" id="closeThemesBtn" class="themes-btn">Close</button>
+  </dialog>
+</body>
+</html>
